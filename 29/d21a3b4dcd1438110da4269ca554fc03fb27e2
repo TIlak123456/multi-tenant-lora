@@ -1,0 +1,19 @@
+TUTORIAL.md
+  s_fe1e6023ae563b::t_01e104e59f5366 14-23,45-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "29d21a3b4dcd1438110da4269ca554fc03fb27e2",
+  "prompts": {},
+  "sessions": {
+    "s_fe1e6023ae563b": {
+      "agent_id": {
+        "tool": "devin",
+        "id": "s_fe1e6023ae563b",
+        "model": "unknown"
+      },
+      "human_author": "tilak <tilak@cloudflare.com>"
+    }
+  }
+}
