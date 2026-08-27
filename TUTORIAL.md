@@ -2,7 +2,7 @@
 
 ## Building a SaaS AI Platform with Shared Models and Per-Customer Adapters
 
-**Author:** Tilak  
+
 **Date:** August 2026  
 **Live Demo:** https://multi-tenant-lora.addresstilak.workers.dev
 
