@@ -11,14 +11,15 @@
 ## Table of Contents
 
 1. [Executive Summary](#executive-summary)
-2. [Architecture Overview](#architecture-overview)
-3. [Where Adapters Are Stored](#where-adapters-are-stored)
-4. [How D1 Enables Multi-Tenancy](#how-d1-enables-multi-tenancy)
-5. [Same Model, Different Adapters](#same-model-different-adapters)
-6. [Usage Tracking & Analytics](#usage-tracking--analytics)
-7. [Step-by-Step Implementation](#step-by-step-implementation)
-8. [API Reference](#api-reference)
-9. [Production Considerations](#production-considerations)
+2. [Quick Start - Run the Project](#quick-start---run-the-project)
+3. [Architecture Overview](#architecture-overview)
+4. [Where Adapters Are Stored](#where-adapters-are-stored)
+5. [How D1 Enables Multi-Tenancy](#how-d1-enables-multi-tenancy)
+6. [Same Model, Different Adapters](#same-model-different-adapters)
+7. [Usage Tracking & Analytics](#usage-tracking--analytics)
+8. [Step-by-Step Implementation](#step-by-step-implementation)
+9. [API Reference](#api-reference)
+10. [Production Considerations](#production-considerations)
 
 ---
 
@@ -39,6 +40,150 @@ This project demonstrates how to build a **multi-tenant AI SaaS platform** where
 | $10,000+/month per customer | Pay-per-request |
 | Weeks to onboard | Minutes to onboard |
 | Separate infrastructure | Single Worker deployment |
+
+---
+
+## Quick Start - Run the Project
+
+### Prerequisites
+
+- **Node.js** 18+ installed
+- **Cloudflare account** with Workers Paid plan ($5/month)
+- **Wrangler CLI** installed globally: `npm install -g wrangler`
+- **GitHub CLI** (optional, for cloning): `brew install gh`
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/TIlak123456/multi-tenant-lora.git
+cd multi-tenant-lora
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 3: Authenticate with Cloudflare
+
+```bash
+wrangler login
+```
+
+This opens a browser window to authenticate with your Cloudflare account.
+
+### Step 4: Create D1 Database
+
+```bash
+npx wrangler d1 create lora-tenants
+```
+
+Copy the `database_id` from the output and update `wrangler.jsonc`:
+
+```jsonc
+{
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lora-tenants",
+      "database_id": "YOUR_DATABASE_ID_HERE"  // <-- Replace this
+    }
+  ]
+}
+```
+
+### Step 5: Initialize the Database Schema
+
+```bash
+npx wrangler d1 execute lora-tenants --remote --file=./schema.sql
+```
+
+### Step 6: Download LoRA Adapters
+
+The adapter weight files (`.safetensors`) are not included in the repo due to size. Download them:
+
+```bash
+# Create adapter directories
+mkdir -p adapters/legal adapters/healthcare
+
+# Download Legal adapter
+cd adapters/legal
+curl -L -o adapter_model.safetensors "https://huggingface.co/predibase/legal_summarization/resolve/main/adapter_model.safetensors"
+curl -L -o adapter_config.json "https://huggingface.co/predibase/legal_summarization/resolve/main/adapter_config.json"
+
+# Update adapter_config.json to target correct base model
+# Edit base_model_name_or_path to: "mistralai/Mistral-7B-Instruct-v0.2"
+# Add: "model_type": "mistral"
+
+cd ../healthcare
+curl -L -o adapter_model.safetensors "https://huggingface.co/d1wash/mistral-7b-healthcare-qlora/resolve/main/adapter_model.safetensors"
+curl -L -o adapter_config.json "https://huggingface.co/d1wash/mistral-7b-healthcare-qlora/resolve/main/adapter_config.json"
+
+cd ../..
+```
+
+### Step 7: Upload Adapters to Cloudflare
+
+```bash
+# Upload Legal adapter
+npx wrangler ai finetune create "@cf/mistral/mistral-7b-instruct-v0.2-lora" "legal-lora" ./adapters/legal
+
+# Upload Healthcare adapter
+npx wrangler ai finetune create "@cf/mistral/mistral-7b-instruct-v0.2-lora" "healthcare-lora" ./adapters/healthcare
+
+# List adapters to get finetune IDs
+npx wrangler ai finetune list
+```
+
+### Step 8: Update Database with Finetune IDs
+
+Update the `schema.sql` with your actual finetune IDs, then re-run:
+
+```bash
+# Or update directly via SQL
+npx wrangler d1 execute lora-tenants --remote --command "UPDATE adapters SET finetune_id = 'YOUR_LEGAL_FINETUNE_ID' WHERE id = 'legal'"
+npx wrangler d1 execute lora-tenants --remote --command "UPDATE adapters SET finetune_id = 'YOUR_HEALTHCARE_FINETUNE_ID' WHERE id = 'healthcare'"
+```
+
+### Step 9: Deploy
+
+```bash
+npm run deploy
+```
+
+### Step 10: Test Your Deployment
+
+```bash
+# Test the UI
+open https://YOUR_WORKER_NAME.YOUR_SUBDOMAIN.workers.dev/?tenant=legal
+
+# Test the API
+curl -X POST "https://YOUR_WORKER_NAME.YOUR_SUBDOMAIN.workers.dev/api/chat?tenant=legal" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What is a tort?"}'
+
+# Check usage stats
+curl "https://YOUR_WORKER_NAME.YOUR_SUBDOMAIN.workers.dev/api/admin/usage?tenant=legal"
+```
+
+### Local Development
+
+```bash
+# Run locally with remote D1
+npm run dev
+
+# Access at http://localhost:8787/?tenant=legal
+```
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| "Customer not found" | Check subdomain/tenant param matches database |
+| "Adapter not found" | Verify finetune_id in D1 matches `wrangler ai finetune list` |
+| LoRA inference fails | Ensure adapter_config.json has correct `base_model_name_or_path` |
+| D1 errors | Run `wrangler d1 execute lora-tenants --remote --command "SELECT * FROM customers"` to debug |
 
 ---
 
