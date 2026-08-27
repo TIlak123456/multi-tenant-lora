@@ -11,15 +11,16 @@
 ## Table of Contents
 
 1. [Executive Summary](#executive-summary)
-2. [Quick Start - Run the Project](#quick-start---run-the-project)
-3. [Architecture Overview](#architecture-overview)
-4. [Where Adapters Are Stored](#where-adapters-are-stored)
-5. [How D1 Enables Multi-Tenancy](#how-d1-enables-multi-tenancy)
-6. [Same Model, Different Adapters](#same-model-different-adapters)
-7. [Usage Tracking & Analytics](#usage-tracking--analytics)
-8. [Step-by-Step Implementation](#step-by-step-implementation)
-9. [API Reference](#api-reference)
-10. [Production Considerations](#production-considerations)
+2. [Use Cases](#use-cases)
+3. [Quick Start - Run the Project](#quick-start---run-the-project)
+4. [Architecture Overview](#architecture-overview)
+5. [Where Adapters Are Stored](#where-adapters-are-stored)
+6. [How D1 Enables Multi-Tenancy](#how-d1-enables-multi-tenancy)
+7. [Same Model, Different Adapters](#same-model-different-adapters)
+8. [Usage Tracking & Analytics](#usage-tracking--analytics)
+9. [Step-by-Step Implementation](#step-by-step-implementation)
+10. [API Reference](#api-reference)
+11. [Production Considerations](#production-considerations)
 
 ---
 
@@ -40,6 +41,24 @@ This project demonstrates how to build a **multi-tenant AI SaaS platform** where
 | $10,000+/month per customer | Pay-per-request |
 | Weeks to onboard | Minutes to onboard |
 | Separate infrastructure | Single Worker deployment |
+
+### Use Cases
+
+**Agencies - Different AI personas per client**
+
+A marketing agency can deploy a single AI platform but give each client a uniquely trained assistant. Client A gets an AI that speaks in their brand voice and knows their product catalog. Client B gets a completely different persona trained on their industry jargon. One codebase, one deployment, unlimited client-specific experiences - and you can track usage per client for billing.
+
+**Enterprises - Legal, HR, Finance assistants from one deployment**
+
+Instead of procuring separate AI tools for each department, an enterprise deploys one Worker. The legal team gets an assistant trained on contract law and compliance. HR gets one fine-tuned on company policies and benefits. Finance gets one specialized in reporting and regulations. Same infrastructure, same security controls, different expertise per department - all managed centrally by IT.
+
+**SaaS Platforms - Offer AI features without AI infrastructure**
+
+A SaaS company can add AI capabilities to their product without building ML infrastructure. Each customer tier or vertical gets a specialized adapter. Free tier users get the base model, premium users get domain-specific adapters. Onboarding a new customer vertical is just uploading an adapter and adding a database row.
+
+**Healthcare - Clinic-specific medical assistants**
+
+Different healthcare providers can have assistants trained on their specific protocols, formularies, and patient communication styles. A pediatric clinic gets child-friendly language, a specialist practice gets deep domain knowledge, a general practice gets broad coverage - all from the same deployment with full HIPAA-compliant usage logging.
 
 ---
 
