@@ -1,0 +1,49 @@
+.editorconfig
+  s_f309b24d35a37c::t_fea7952a80f326 1-12
+.gitignore
+  s_f309b24d35a37c::t_9c4fb7fef3afa0 1-176
+.prettierrc
+  s_f309b24d35a37c::t_b3e7c92adac1c7 1-6
+TUTORIAL.md
+  s_f309b24d35a37c::t_f2bd46ba895743 1-635
+adapters/code/adapter_config.json
+  s_f309b24d35a37c::t_dad73ac067df60 1-32
+adapters/healthcare/adapter_config.json
+  s_f309b24d35a37c::t_be0e9285f05d64 1-44
+package-lock.json
+  s_f309b24d35a37c::t_79a04438415bac 1-2806
+package.json
+  s_f309b24d35a37c::t_faed9777ae7489 1-18
+schema.sql
+  s_f309b24d35a37c::t_4c6649350116d8 1-44
+src/index.ts
+  s_f309b24d35a37c::t_d28569909ba25e 1-447
+test/index.spec.ts
+  s_f309b24d35a37c::t_01d7416b0f17c4 1-29
+test/tsconfig.json
+  s_f309b24d35a37c::t_983cb9edd727f3 1-8
+tsconfig.json
+  s_f309b24d35a37c::t_72c1486bae7130 1-42
+vitest.config.mts
+  s_f309b24d35a37c::t_a05e3dab09c9e7 1-10
+worker-configuration.d.ts
+  s_f309b24d35a37c::t_83dd21b55c449a 1-15085
+wrangler.jsonc
+  s_f309b24d35a37c::t_57d294f41a226a 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "e29b4dec0b88beb4af4b656e55bfe0f726ada476",
+  "prompts": {},
+  "sessions": {
+    "s_f309b24d35a37c": {
+      "agent_id": {
+        "tool": "devin",
+        "id": "s_f309b24d35a37c",
+        "model": "unknown"
+      },
+      "human_author": "tilak <tilak@cloudflare.com>"
+    }
+  }
+}
