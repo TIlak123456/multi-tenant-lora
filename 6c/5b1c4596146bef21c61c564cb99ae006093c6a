@@ -1,0 +1,19 @@
+TUTORIAL.md
+  s_65b8a88e93fba3::t_90fb1d14e3804f 14-22,46-189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "6c5b1c4596146bef21c61c564cb99ae006093c6a",
+  "prompts": {},
+  "sessions": {
+    "s_65b8a88e93fba3": {
+      "agent_id": {
+        "tool": "devin",
+        "id": "s_65b8a88e93fba3",
+        "model": "unknown"
+      },
+      "human_author": "tilak <tilak@cloudflare.com>"
+    }
+  }
+}
